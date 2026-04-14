@@ -31,7 +31,12 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- User Experience First: Ensure feature aligns with intuitive design and user value
+- Responsive Design: Verify mobile-first implementation
+- Performance Optimization: Confirm load times and Core Web Vitals compliance
+- Accessibility Compliance: WCAG 2.1 AA standards met
+- SEO and Marketing Focus: Content and metadata optimized
+- Maintainable and Scalable Code: Clean, tested, component-based architecture
 
 ## Project Structure
 
