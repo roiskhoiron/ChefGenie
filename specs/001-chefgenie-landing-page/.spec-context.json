@@ -46,6 +46,26 @@
       },
       "by": "extension",
       "at": "2026-04-14T23:12:02.728Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "from": {
+        "step": "tasks",
+        "substep": null
+      },
+      "by": "extension",
+      "at": "2026-04-15T00:17:33.506Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "from": {
+        "step": "plan",
+        "substep": null
+      },
+      "by": "extension",
+      "at": "2026-04-15T00:17:40.317Z"
     }
   ],
   "currentStep": "tasks",
@@ -60,7 +80,7 @@
     },
     "tasks": {
       "startedAt": "2026-04-14T23:12:02.727Z",
-      "completedAt": null
+      "completedAt": "2026-04-15T00:17:33.479Z"
     }
   },
   "status": "active",
