@@ -1,3 +1,8 @@
+"use client";
+
+import { motion } from 'framer-motion';
+import { useScrollAnimation } from '@/hooks/useAnimations';
+
 const features = [
   {
     title: "AI Recipe Generation",
@@ -82,10 +87,17 @@ const features = [
 ];
 
 const Features = () => {
+  const { ref, isInView } = useScrollAnimation(0.1, true);
+
   return (
-    <section id="features" className="py-24 bg-white">
+    <section id="features" className="py-24 bg-white" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+        <motion.div
+          className="text-center"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.6 }}
+        >
           <h2 className="text-base text-orange-600 font-semibold tracking-wide uppercase">
             Features
           </h2>
@@ -97,22 +109,34 @@ const Features = () => {
             ChefGenie uses state-of-the-art AI to transform your cooking
             experience from stressful to delightful.
           </p>
-        </div>
+        </motion.div>
 
         <div className="mt-20">
           <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map((feature) => (
-              <div key={feature.title} className="relative group">
-                <div className="h-12 w-12 bg-orange-100 rounded-2xl flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-all duration-300">
+            {features.map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                className="relative group cursor-pointer"
+                initial={{ opacity: 0, y: 30 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                whileHover={{ y: -5 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <motion.div
+                  className="h-12 w-12 bg-orange-100 rounded-2xl flex items-center justify-center group-hover:bg-orange-600 group-hover:text-white transition-all duration-300"
+                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                >
                   {feature.icon}
-                </div>
-                <h3 className="mt-6 text-xl font-bold text-gray-900">
+                </motion.div>
+                <h3 className="mt-6 text-xl font-bold text-gray-900 group-hover:text-orange-600 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="mt-2 text-gray-500 leading-relaxed">
+                <p className="mt-2 text-gray-500 leading-relaxed group-hover:text-gray-700 transition-colors">
                   {feature.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

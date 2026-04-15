@@ -38,15 +38,20 @@ As a visitor who has learned about ChefGenie, I want to easily download the app 
 
 ---
 
-### User Story 3 - Learn More and Engage (Priority: P3)
+### User Story 4 - Interactive Experience (Priority: P1)
 
-As a visitor interested in ChefGenie, I want to access additional information and stay updated about the app's development and features.
+As a visitor exploring the ChefGenie landing page, I want to experience engaging micro-interactions and animations that bring the page to life and make the AI kitchen companion feel dynamic and responsive.
 
-**Why this priority**: Building community and maintaining engagement helps with long-term user retention and feedback collection.
+**Why this priority**: Interactive elements create emotional connection and demonstrate the app's smart, responsive nature, improving user engagement and conversion rates.
 
-**Independent Test**: Can be fully tested by accessing additional content and contact methods, delivering ongoing connection with the product.
+**Independent Test**: Can be fully tested by interacting with page elements and observing smooth animations, hover effects, and responsive feedback, delivering an immersive user experience.
 
 **Acceptance Scenarios**:
+
+1. **Given** a visitor hovers over feature cards, **When** they interact with them, **Then** they see subtle animations and visual feedback that highlight the AI capabilities
+2. **Given** a visitor scrolls through sections, **When** content enters the viewport, **Then** elements animate in smoothly with staggered timing for visual appeal
+3. **Given** a visitor clicks interactive elements, **When** they activate buttons or forms, **Then** they receive immediate visual feedback like ripples, color changes, or loading states
+4. **Given** a visitor uses the page on mobile, **When** they tap elements, **Then** they experience touch-friendly micro-interactions optimized for mobile devices
 
 1. **Given** a visitor wants more details, **When** they explore the about section, **Then** they learn about the startup behind ChefGenie and its mission
 2. **Given** a visitor wants to provide feedback, **When** they use the contact form, **Then** their message is submitted successfully
@@ -59,6 +64,10 @@ As a visitor interested in ChefGenie, I want to access additional information an
 - What if app store links are broken or apps are not yet published?
 - How does the page appear in different browsers and screen sizes?
 - What happens if the contact form submission fails?
+- How do animations behave on low-performance devices or when user prefers reduced motion?
+- What happens if JavaScript is disabled and interactive elements don't work?
+- How do micro-interactions scale on very large or very small screens?
+- What happens during rapid user interactions (e.g., multiple quick clicks or hovers)?
 
 ## Requirements _(mandatory)_
 
@@ -74,6 +83,12 @@ As a visitor interested in ChefGenie, I want to access additional information an
 - **FR-008**: The page MUST load within 3 seconds on standard connections
 - **FR-009**: The page MUST be accessible according to WCAG 2.1 AA standards
 - **FR-010**: The page MUST include SEO-optimized meta tags and content
+- **FR-011**: The page MUST include micro-interactions on all interactive elements (buttons, links, form fields) with visual feedback like hover states, focus indicators, and click animations
+- **FR-012**: The page MUST feature smooth scroll-triggered animations for section reveals and content loading
+- **FR-013**: The page MUST include hover effects and transitions on feature cards, testimonials, and navigation elements
+- **FR-014**: The page MUST provide loading states and success animations for form submissions and interactive actions
+- **FR-015**: The page MUST include subtle background animations and decorative elements that respond to user interaction
+- **FR-016**: The page MUST optimize micro-interactions for touch devices with appropriate tap targets and gesture feedback
 
 ### Key Entities _(include if feature involves data)_
 
@@ -95,6 +110,9 @@ As a visitor interested in ChefGenie, I want to access additional information an
 - **SC-004**: User engagement measured by average time on page over 2 minutes
 - **SC-005**: Accessibility score of 95% or higher on WAVE accessibility evaluation
 - **SC-006**: SEO performance with page ranking in top 10 for "AI kitchen companion" search terms
+- **SC-007**: Interactive engagement rate of at least 70% with measurable micro-interactions (hovers, clicks, scrolls)
+- **SC-008**: Smooth animation performance with 60fps animations and no janky transitions
+- **SC-009**: User satisfaction score above 4.5/5 for interactive experience in user testing
 
 ## Assumptions
 
@@ -104,6 +122,8 @@ As a visitor interested in ChefGenie, I want to access additional information an
 - Target users have smartphones capable of running the app (Android 8+ or iOS 12+)
 - Internet connectivity is available for users to access the website and download apps
 - App store links will remain stable and functional
+- Modern browsers with CSS animation support are the primary target (graceful degradation for older browsers)
+- Users have JavaScript enabled for full interactive experience (basic functionality works without JS)
 
 ## Dependencies
 
