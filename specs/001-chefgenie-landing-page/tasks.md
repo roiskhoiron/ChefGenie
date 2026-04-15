@@ -1,15 +1,15 @@
 ---
-description: "Task list template for feature implementation"
+description: "Task list for ChefGenie Landing Page implementation"
 ---
 
 # Tasks: ChefGenie Landing Page
 
-**Input**: Design documents from `/specs/001-chefgenie-landing-page/`
-**Prerequisites**: spec.md (user stories), constitution.md (tech stack)
+**Input**: `specs/001-chefgenie-landing-page/spec.md`, `specs/001-chefgenie-landing-page/plan.md`
+**Prerequisites**: Next.js frontend project scaffolding in `src/app` and `src/components`
 
-**Tests**: Tests are included for key user journeys as specified in requirements.
+**Tests**: Cypress E2E tests already exist for hero navigation, downloads, and contact form submission.
 
-**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+**Organization**: Tasks are grouped by user story so each story can be implemented and verified independently.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -17,149 +17,105 @@ description: "Task list template for feature implementation"
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 
-## Path Conventions
+## Phase 1: Review & Preparation
 
-- **Web app**: `src/` for components, `public/` for assets, `pages/` for routes (Next.js)
-- Adjust based on Next.js structure
+**Purpose**: Confirm the existing project state and identify immediate gaps before editing.
 
-## Phase 1: Setup (Shared Infrastructure)
-
-**Purpose**: Project initialization and basic structure
-
-- [x] T001 Create Next.js project structure
-- [x] T002 [P] Configure Tailwind CSS for styling
-- [x] T003 [P] Setup ESLint and Prettier for code quality
-- [x] T004 [P] Configure TypeScript for type safety
+- [ ] T001 Review `src/app/page.tsx`, `src/app/layout.tsx`, and current landing page components for consistency with the spec.
+- [ ] T002 Verify `src/components/SEO.tsx` is integrated or update `layout.tsx` metadata if not.
+- [ ] T003 Confirm app store URLs and legal page routes (`/privacy`, `/terms`) and add placeholder pages if needed.
+- [ ] T004 Validate current Tailwind/utility CSS usage in `src/styles/globals.css`.
 
 ---
 
-## Phase 2: Foundational (Blocking Prerequisites)
+## Phase 2: Foundational Cleanup
 
-**Purpose**: Core components and layout that MUST be complete before ANY user story can be implemented
+**Purpose**: Fix existing implementation gaps and ensure the homepage foundation is stable before feature work.
 
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete
+- [ ] T005 [P] Fix duplicate or invalid exports in `src/components/ContactForm.tsx`.
+- [ ] T006 [P] Ensure `src/components/Header.tsx` anchors and mobile menu work correctly.
+- [ ] T007 [P] Confirm `src/components/Footer.tsx` contains valid navigation and social links.
+- [ ] T008 [P] Review and adjust global layout margins/padding in `src/app/layout.tsx` and `src/styles/globals.css`.
+- [ ] T009 Update `src/components/SEO.tsx` or `src/app/layout.tsx` to include all required SEO meta tags.
 
-- [x] T005 Create base layout component in src/components/Layout.tsx
-- [x] T006 [P] Create header navigation component in src/components/Header.tsx
-- [x] T007 [P] Create footer component in src/components/Footer.tsx
-- [x] T008 [P] Setup global styles and theme in src/styles/globals.css
-- [x] T009 [P] Create responsive grid system utilities
-- [x] T010 Configure SEO meta tags setup in src/components/SEO.tsx
-
-**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+**Checkpoint**: The page structure and shared layout are correct and ready for content completion.
 
 ---
 
-## Phase 3: User Story 1 - Discover ChefGenie App (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Discover ChefGenie App (Priority: P1)
 
-**Goal**: Enable visitors to understand ChefGenie as an AI kitchen companion through a compelling hero section and features showcase
+**Goal**: Make the homepage clearly explain ChefGenie with a strong hero and features section.
 
-**Independent Test**: Visit homepage and verify hero section displays app value proposition, features are clearly explained, and page loads within 3 seconds
+**Independent Test**: The homepage shows the hero heading, CTA buttons, and feature cards.
 
-### Tests for User Story 1
+- [ ] T010 [P] [US1] Improve hero section copy and CTA button accessibility in `src/components/Hero.tsx`.
+- [ ] T011 [P] [US1] Verify `Download Now` and `Learn More` buttons anchor to `#download` and `#features`.
+- [ ] T012 [P] [US1] Enhance the mockup graphic and decorative elements for responsive display in `src/components/Hero.tsx`.
+- [ ] T013 [P] [US1] Review feature cards in `src/components/Features.tsx` and update descriptions to match the spec.
+- [ ] T014 [US1] Ensure the homepage composition in `src/app/page.tsx` includes `Hero`, `Features`, and subsequent sections in a logical order.
+- [ ] T015 [US1] Confirm that the hero and features sections render correctly on mobile, tablet, and desktop.
 
-- [x] T011 [P] [US1] E2E test for hero section display in cypress/integration/hero.spec.js
-- [x] T012 [P] [US1] Performance test for page load time in tests/performance/load-time.test.js
-
-### Implementation for User Story 1
-
-- [x] T013 [P] [US1] Create hero section component in src/components/Hero.tsx
-- [x] T014 [P] [US1] Create features showcase component in src/components/Features.tsx
-- [x] T015 [US1] Implement main page layout in pages/index.tsx (integrates hero and features)
-- [x] T016 [US1] Add app screenshots/images in public/images/
-- [x] T017 [US1] Implement responsive design for mobile/tablet
-- [x] T018 [US1] Add loading states and error boundaries
-
-**Checkpoint**: At this point, User Story 1 should be fully functional - visitors can discover the app
+**Checkpoint**: User Story 1 should be visually complete and functionally navigable.
 
 ---
 
 ## Phase 4: User Story 2 - Download the App (Priority: P2)
 
-**Goal**: Enable visitors to easily download ChefGenie from their preferred app store
+**Goal**: Provide clear app store download options with proper badges and device-aware guidance.
 
-**Independent Test**: Click download buttons and verify redirection to correct app store pages
+**Independent Test**: The download section displays both store links and a QR area.
 
-### Tests for User Story 2
+- [ ] T016 [P] [US2] Replace placeholder app badges with final App Store and Google Play badge assets or a design-complete button style in `src/components/Downloads.tsx`.
+- [ ] T017 [P] [US2] Verify the Apple App Store link in `src/components/Downloads.tsx` points to the correct `apps.apple.com` URL.
+- [ ] T018 [P] [US2] Verify the Google Play Store link in `src/components/Downloads.tsx` points to the correct `play.google.com` URL.
+- [ ] T019 [US2] Improve the QR code placeholder in `src/components/Downloads.tsx` with a real QR asset or styled instructional card.
+- [ ] T020 [US2] Validate or refine device detection logic in `src/components/Downloads.tsx` so iOS and Android users see the appropriate highlight.
 
-- [x] T019 [P] [US2] E2E test for download button clicks in cypress/integration/downloads.spec.js
-- [x] T020 [P] [US2] Link validation test for app store URLs in tests/unit/download-links.test.js
-
-### Implementation for User Story 2
-
-- [x] T021 [P] [US2] Create download section component in src/components/Downloads.tsx
-- [x] T022 [P] [US2] Add Google Play Store badge and link
-- [x] T023 [P] [US2] Add Apple App Store badge and link
-- [x] T024 [US2] Implement device detection for appropriate store links
-- [x] T025 [US2] Add QR codes for easy mobile scanning
-- [x] T026 [US2] Track download conversions with analytics
-
-**Checkpoint**: At this point, User Story 2 should be fully functional - visitors can download the app
+**Checkpoint**: User Story 2 should have a polished and correct download section.
 
 ---
 
 ## Phase 5: User Story 3 - Learn More and Engage (Priority: P3)
 
-**Goal**: Provide additional information and engagement opportunities for interested visitors
+**Goal**: Enable visitors to learn about the team, see social proof, sign up, and submit feedback.
 
-**Independent Test**: Access about section, submit contact form, and verify successful submission
+**Independent Test**: About, testimonials, newsletter, and contact form are present and functional.
 
-### Tests for User Story 3
+- [ ] T021 [P] [US3] Confirm `src/components/About.tsx` covers mission, team story, and supporting stats.
+- [ ] T022 [P] [US3] Review testimonials in `src/components/Testimonials.tsx` and ensure they support the core value proposition.
+- [ ] T023 [P] [US3] Improve newsletter form behavior in `src/components/Newsletter.tsx`, including visible success feedback.
+- [ ] T024 [US3] Fix the contact form submission UX in `src/components/ContactForm.tsx` and keep accessible labels, validation, and state handling.
+- [ ] T025 [US3] Add or verify links for privacy policy and terms in `src/components/Footer.tsx`; create placeholder pages if they do not exist.
+- [ ] T026 [US3] Ensure all section IDs (`#about`, `#contact`, `#download`, `#features`) are correct and anchor navigation works.
 
-- [x] T027 [P] [US3] E2E test for contact form submission in cypress/integration/contact.spec.js
-- [x] T028 [P] [US3] Form validation test in tests/unit/contact-form.test.js
-
-### Implementation for User Story 3
-
-- [x] T029 [P] [US3] Create about section component in src/components/About.tsx
-- [x] T030 [P] [US3] Create contact form component in src/components/ContactForm.tsx
-- [x] T031 [US3] Implement form submission handling (email service integration)
-- [x] T032 [US3] Add testimonials section in src/components/Testimonials.tsx
-- [x] T033 [US3] Create newsletter signup component in src/components/Newsletter.tsx
-- [x] T034 [US3] Add social media links and sharing functionality
-
-**Checkpoint**: At this point, User Story 3 should be fully functional - visitors can learn more and engage
+**Checkpoint**: User Story 3 should provide a full engagement journey.
 
 ---
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-**Purpose**: Final enhancements, optimization, and quality assurance
+**Purpose**: Final quality, accessibility, performance, and release preparation.
 
-- [X] T035 Optimize images and assets for performance
-- [X] T036 Implement accessibility improvements (WCAG 2.1 AA compliance)
-- [X] T037 Add analytics tracking (Google Analytics)
-- [X] T038 Configure SEO optimization and meta tags
-- [X] T039 Add error pages (404, 500)
-- [X] T040 Final cross-browser testing and fixes
-- [X] T041 Performance optimization and Core Web Vitals
-- [X] T042 Security audit and vulnerability checks
+- [ ] T027 [P] Run Cypress tests and update coverage for homepage navigation, downloads, and contact submission.
+- [ ] T028 [P] Add a `cypress` script to `package.json` if missing, such as `cypress:run` or `cypress:open`.
+- [ ] T029 [P] Audit keyboard navigation and focus states across the homepage.
+- [ ] T030 [P] Confirm page metadata and social preview tags via `src/components/SEO.tsx` or `src/app/layout.tsx`.
+- [ ] T031 [P] Optimize images and decorative assets to keep load times under 3 seconds.
+- [ ] T032 [P] Update any placeholder UI assets or copy that remain in the page.
+- [ ] T033 [P] Verify that the homepage is responsive at small, medium, and large breakpoints.
+- [ ] T034 [P] Document the final implementation status in `specs/001-chefgenie-landing-page/spec.md` and `plan.md`.
 
 ---
 
-## Dependencies
+## Dependencies & Execution Order
 
-User stories can be implemented in parallel after Phase 2 completion:
+- Phase 1 is review/prep and can be completed immediately.
+- Phase 2 must be completed before the feature sections are finalized.
+- User Story phases (3–5) can run in parallel after Phase 2 if team capacity allows.
+- Phase 6 is the final polish pass and should run after the main sections are complete.
 
-- User Story 1 (P1) - No dependencies
-- User Story 2 (P2) - Depends on User Story 1 completion
-- User Story 3 (P3) - Can run parallel to User Story 2
+## Notes
 
-## Parallel Execution Examples
-
-**Team of 2 developers**:
-
-- Dev 1: Phase 1 + User Story 1
-- Dev 2: Phase 2 + User Story 2 (after US1 foundation)
-
-**Team of 3 developers**:
-
-- Dev 1: Phase 1 + User Story 1
-- Dev 2: User Story 2
-- Dev 3: User Story 3 + Phase 6
-
-## Implementation Strategy
-
-**MVP Scope**: User Story 1 (Discovery) - provides immediate value
-**Incremental Delivery**: Add download capability (US2), then engagement (US3)
-**Quality Gates**: Each user story must pass its independent test before proceeding
+- Keep tasks specific to existing files in `src/components/` and `src/app/`.
+- Use the current Cypress tests as the primary verification path for the landing page.
+- Prefer small, reviewable changes rather than broad refactors in this migration.
